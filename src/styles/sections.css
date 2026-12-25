@@ -79,7 +79,7 @@ main, .footer { position: relative; z-index: 10; }
 }
 .identity__en { font-size: 11px; line-height: 1.8; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); }
 
-.record { display: grid; grid-template-columns: minmax(0, 36rem) minmax(0, 180px); justify-content: start; gap: clamp(40px, 5vw, 80px); }
+.record { display: grid; grid-template-columns: minmax(0, 36rem); justify-content: start; gap: clamp(40px, 5vw, 80px); }
 .record__summary {
   font-family: var(--f-serif);
   font-size: clamp(26px, 2.7vw, 40px);
@@ -96,31 +96,7 @@ main, .footer { position: relative; z-index: 10; }
 .interest__k { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--phosphor); }
 .interest__note { color: var(--text-secondary); font-size: 15px; max-width: 34ch; }
 
-.record__side { display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; padding-top: 10px; }
 
-.portrait { width: min(180px, 100%); margin: 0; }
-.portrait__frame {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  background: var(--canvas-2);
-  overflow: hidden;
-}
-.portrait__frame::after {
-  /* thin keyline that turns green on hover */
-  content: ''; position: absolute; inset: 0;
-  border: 1px solid var(--line-mid);
-  transition: border-color 0.5s var(--ease-out);
-  pointer-events: none;
-}
-.portrait img {
-  display: block; width: 100%; height: 100%;
-  object-fit: cover; object-position: 50% 30%;
-  filter: brightness(0.92) contrast(1.05);
-  transition: filter 0.6s var(--ease-out), transform 1.2s var(--ease-out);
-}
-.portrait:hover img { filter: brightness(1) contrast(1.08); transform: scale(1.02); }
-.portrait:hover .portrait__frame::after { border-color: rgba(87, 227, 143, 0.55); }
-.portrait__cap { margin-top: 10px; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-dim); }
 
 @media (max-width: 900px) {
   .record { grid-template-columns: minmax(0, 1fr); }
